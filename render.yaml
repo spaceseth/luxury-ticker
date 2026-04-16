@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: luxury-ticker
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: WEBHOOK_SECRET
+        value: your-secret-here
+    plan: free
